@@ -1,38 +1,85 @@
 # 🧠 ThinkFirst Docs AI
 
-> A document-centric AI workspace where users **think through text using AI guidance** — not AI-generated answers.
+> An AI-powered document workspace that helps users understand, question, and analyze information through structured thinking tools instead of traditional AI chat.
+
+## Overview
+
+ThinkFirst Docs AI transforms document reading into an active learning experience. Users can upload a PDF or text document, select any passage, and apply AI-powered lenses to gain deeper insights, simplify complex ideas, challenge assumptions, and extract key information.
+
+The goal is not to generate answers, but to improve understanding and critical thinking.
 
 ---
 
-## What It Does
+## ✨ Features
 
-Upload a PDF or TXT document → select any text → apply an **AI Lens** → get structured thinking guidance. No chat. No chatbot. Just you, your document, and a set of analytical tools that help you think more clearly.
+### 📄 Document Workspace
 
-### AI Lenses
-| Lens | What it does |
-|------|-------------|
-| 💡 **Explain** | Clarifies meaning, surfaces hidden implications and what's *not* being said |
-| ✂️ **Simplify** | Rewrites in plain language without losing meaning |
-| ⚡ **Challenge** | 3 critical questions + strongest counter-argument |
-| 🔭 **Expand** | Deeper implications, alternative perspectives, hidden tensions |
-| 📌 **Extract** | Key points as bullets + one implicit assumption worth questioning |
+* Upload PDF and TXT documents
+* Automatic document parsing
+* Section-based navigation
+* Editable document view
+
+### 🔍 AI Lenses
+
+| Lens        | Purpose                                           |
+| ----------- | ------------------------------------------------- |
+| 💡 Explain  | Clarifies meaning and context                     |
+| ✂️ Simplify | Converts complex text into plain language         |
+| ⚡ Challenge | Generates critical questions and counterarguments |
+| 🔭 Expand   | Explores deeper implications and perspectives     |
+| 📌 Extract  | Summarizes key points and assumptions             |
+
+### 📝 Productivity Features
+
+* Text selection toolbar
+* Notes and annotations
+* Dark / Light mode
+* Responsive interface
 
 ---
 
-## Tech Stack
+## 🏗️ Architecture
 
-- **Framework**: Next.js 14 (App Router)
-- **Language**: TypeScript
-- **AI**: OpenAI API (`gpt-4o-mini` by default)
-- **PDF Parsing**: `pdf-parse`
-- **Styling**: Pure CSS with CSS variables (no Tailwind)
-- **Deployment**: Vercel-ready
+```text
+Document Upload
+       ↓
+Document Parsing
+       ↓
+Text Selection
+       ↓
+AI Lens Processing
+       ↓
+Structured Insights
+```
 
 ---
 
-## Local Setup
+## 🛠️ Tech Stack
 
-### 1. Clone and install
+### Frontend
+
+* Next.js 14 (App Router)
+* React
+* TypeScript
+* CSS Modules
+
+### Backend
+
+* Next.js API Routes
+* OpenAI API
+
+### Document Processing
+
+* pdf-parse
+* Custom text chunking engine
+
+### Deployment
+
+* Vercel
+
+---
+
+## 🚀 Local Setup
 
 ```bash
 git clone <your-repo-url>
@@ -40,138 +87,63 @@ cd thinkfirst-docs-ai
 npm install
 ```
 
-### 2. Configure environment
+Create `.env.local`
 
-```bash
-cp .env.example .env.local
-```
-
-Edit `.env.local`:
 ```env
-OPENAI_API_KEY=sk-your-openai-api-key-here
-
-# Optional: change model (default: gpt-4o-mini)
-# OPENAI_MODEL=gpt-4o
+OPENAI_API_KEY=your_api_key
 ```
 
-Get your API key at: https://platform.openai.com/api-keys
-
-### 3. Run development server
+Run locally:
 
 ```bash
 npm run dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) in your browser.
+Open:
 
----
-
-## Deployment on Vercel
-
-### Option A: Deploy via Vercel CLI
-
-```bash
-npm install -g vercel
-vercel
-```
-
-### Option B: Deploy via GitHub
-
-1. Push this project to a GitHub repository
-2. Go to [vercel.com](https://vercel.com) → New Project
-3. Import your repository
-4. Add environment variables in Vercel dashboard:
-   - `OPENAI_API_KEY` = your OpenAI key
-5. Click **Deploy**
-
-### Environment Variables on Vercel
-
-In your Vercel project dashboard → Settings → Environment Variables:
-
-| Variable | Required | Description |
-|----------|----------|-------------|
-| `OPENAI_API_KEY` | ✅ Yes | Your OpenAI API key |
-| `OPENAI_MODEL` | Optional | Model to use (default: `gpt-4o-mini`) |
-
----
-
-## Project Structure
-
-```
-thinkfirst-docs-ai/
-├── app/
-│   ├── api/
-│   │   ├── lens/route.ts        # AI lens processing endpoint
-│   │   └── parse/route.ts       # Document parsing endpoint
-│   ├── workspace/
-│   │   ├── page.tsx             # Main workspace page
-│   │   └── layout.tsx
-│   ├── globals.css              # Global styles + design tokens
-│   ├── layout.tsx               # Root layout
-│   └── page.tsx                 # Upload/landing page
-├── components/
-│   ├── DocumentEditor.tsx       # Editable document with selection
-│   ├── FloatingToolbar.tsx      # Toolbar that appears on text selection
-│   ├── Header.tsx               # Top navigation bar
-│   ├── LensPanel.tsx            # AI insights right panel
-│   ├── NotesPanel.tsx           # Notes right panel
-│   └── SectionNav.tsx           # Left section navigation
-├── lib/
-│   ├── lensPrompts.ts           # AI prompt engineering for each lens
-│   └── textChunker.ts           # Document → sections algorithm
-├── types/
-│   └── index.ts                 # TypeScript types
-├── .env.example                 # Environment variable template
-├── next.config.js
-└── package.json
+```text
+http://localhost:3000
 ```
 
 ---
 
-## Key Design Decisions
+## 📂 Project Structure
 
-### Why no chat interface?
-The product philosophy is that AI should **scaffold thinking**, not replace it. A chat interface encourages passive consumption; inline lenses force active engagement with specific text.
+```text
+app/
+├── api/
+├── workspace/
+├── page.tsx
 
-### Why gpt-4o-mini by default?
-Cost efficiency for document processing. For richer analysis, set `OPENAI_MODEL=gpt-4o` in your env.
+components/
+├── DocumentEditor
+├── FloatingToolbar
+├── LensPanel
+├── NotesPanel
 
-### Prompt engineering approach
-Each lens has a purpose-built prompt that:
-- Instructs the model to **never give final answers**
-- Targets specific cognitive moves (questioning assumptions, steelmanning, identifying tensions)
-- Keeps responses structured, concise, and non-generic
-
----
-
-## Features Checklist
-
-- [x] PDF and TXT document upload
-- [x] Automatic section chunking (heading-aware + paragraph fallback)
-- [x] 5 AI lenses: Explain, Simplify, Challenge, Expand, Extract
-- [x] Floating toolbar on text selection
-- [x] Right-panel lens results with history
-- [x] Editable document sections
-- [x] Notes system (anchored to selected text)
-- [x] Dark / Light mode
-- [x] Notes persisted to localStorage
-- [x] Section navigation sidebar
-- [x] Responsive layout
-- [x] Vercel deployment ready
+lib/
+├── lensPrompts
+├── textChunker
+```
 
 ---
 
-## Cost Estimate
+## 🎯 Current Focus
 
-Using `gpt-4o-mini`:
-- ~$0.00015 per 1K input tokens
-- ~$0.0006 per 1K output tokens
-- Each lens call ≈ 500–1500 tokens total ≈ **$0.001–$0.003 per click**
-
-For a typical session (20 lens applications): **~$0.03–$0.05**
+* Improving document understanding workflows
+* Enhancing AI lens quality
+* Better note-taking and organization
+* Faster document processing
+* Improved user experience
 
 ---
 
-## License
+## 👨‍💻 Author
 
-MIT — build freely, think deeply.
+**Uttam Rathore**
+B.Tech, Electronics & Communication Engineering
+MNIT Jaipur
+
+---
+
+🚧 **Work in Progress:** ThinkFirst Docs AI is actively being developed, and new features and improvements are being added regularly.
